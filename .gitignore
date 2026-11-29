@@ -3,3 +3,15 @@ venv/
 __pycache__/
 setup_env.py
 requirements.txt.bak
+allure-results/
+allure-report/
+logs/
+*.log
+.env.*
+!.env.example
+.idea/awsToolkit.xml
+.idea/modules.xml
+*.iml
+*.py[cod]
+.pytest_cache/
+.venv/
