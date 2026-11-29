@@ -1,0 +1,38 @@
+# Agentic QA Orchestration
+
+A Streamlit application that turns Jira tickets into requirements, edge cases,
+Gherkin scenarios, and suggested Selenium step definitions using CrewAI agents.
+Generated code is reviewed before being run.
+
+## Requirements
+
+- Python 3.11
+- Ollama with the `llama3.2` model for the default local LLM configuration
+- Chrome for the Behave/Selenium tests
+- Jira site access for ticket analysis
+
+## Setup
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Set `JIRA_SITE_URL`, `JIRA_EMAIL`, and `JIRA_API_TOKEN` in `.env`. The
+application loads this file with `python-dotenv`; do not commit `.env`.
+`GEMINI_API_KEY` is only needed if `USE_LOCAL_OLLAMA` is changed to `False` in
+`agents/llm_config.py`.
+
+## Run
+
+Start Ollama with the configured model, then run:
+
+```powershell
+ollama pull llama3.2
+streamlit run app.py
+```
+
+The GitHub Actions workflow installs the pinned direct dependencies, runs the
+Behave suite, and uploads Allure results as an artifact.
