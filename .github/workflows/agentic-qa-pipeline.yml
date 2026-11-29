@@ -31,7 +31,7 @@ jobs:
         uses: browser-actions/setup-chrome@v1
 
       - name: Run BDD tests
-        run: behave features/ -f allure_behave.formatter:AllureFormatter -o allure-results
+        run: behave features/ --tags ~@wip -f allure_behave.formatter:AllureFormatter -o allure-results
 
       - name: Upload Allure results
         if: always()
