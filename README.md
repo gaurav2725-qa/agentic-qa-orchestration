@@ -35,6 +35,7 @@ streamlit run app.py
 ```
 
 The GitHub Actions workflow installs the pinned direct dependencies, runs the
-implemented Behave scenario(s), and uploads Allure results as an artifact.
-Scenarios still under development are tagged `@wip` and excluded from CI rather
-than being reported as passing.
+implemented Behave scenario(s), and uploads Allure results as an artifact. The
+login scenario uses a local HTML fixture, so CI does not depend on a public demo
+site or external credentials. Scenarios still under development are tagged
+`@wip` and excluded from CI rather than being reported as passing.
