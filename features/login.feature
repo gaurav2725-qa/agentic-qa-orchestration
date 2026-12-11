@@ -3,8 +3,7 @@ Feature: Secure Login with Error Handling and Session Management
   @ci
   Scenario: Successful Login with Valid Credentials
     Given I open the login page
-    Given user "tomsmith" logged in with password "SuperSecretPassword!"
-    When login button is clicked
+    When user "tomsmith" logs in with password "SuperSecretPassword!"
     Then redirect to secure area and success message is displayed
 
   @wip
