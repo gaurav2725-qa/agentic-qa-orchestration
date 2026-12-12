@@ -17,8 +17,8 @@ reviewed by a person before execution.
 3. Review generated scenarios and code before running any browser automation; work-in-
    progress scenarios remain excluded from CI.
 
-**Run and validate:** After setup, start the configured local model and run `streamlit run
-   app.py`. CI runs the implemented Behave scenarios against a local fixture.
+**Run and validate:** After setup, start the configured local model and run
+   `streamlit run app.py`. CI runs the implemented Behave scenarios against a local fixture.
 
 ## Requirements
 
