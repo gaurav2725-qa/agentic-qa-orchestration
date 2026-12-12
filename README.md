@@ -6,14 +6,19 @@ Generated code is reviewed before being run.
 
 ## Description and workflow
 
-**Description:** A local Streamlit and CrewAI application that turns a Jira ticket into traceable requirements, edge cases, Gherkin scenarios, and suggested Selenium steps. Generated code is reviewed by a person before execution.
+**Description:** A local Streamlit and CrewAI application that turns a Jira ticket into traceable
+requirements, edge cases, Gherkin scenarios, and suggested Selenium steps. Generated code is
+reviewed by a person before execution.
 
 **Workflow:**
 1. Configure Jira access and the local Ollama model using the existing setup steps.
-2. Submit a Jira ticket for analysis; the agents produce requirements, edge cases, Gherkin, and suggested step definitions.
-3. Review generated scenarios and code before running any browser automation; work-in-progress scenarios remain excluded from CI.
+2. Submit a Jira ticket for analysis; the agents produce requirements, edge cases, Gherkin,
+   and suggested step definitions.
+3. Review generated scenarios and code before running any browser automation; work-in-
+   progress scenarios remain excluded from CI.
 
-**Run and validate:** After setup, start the configured local model and run `streamlit run app.py`. CI runs the implemented Behave scenarios against a local fixture.
+**Run and validate:** After setup, start the configured local model and run `streamlit run
+   app.py`. CI runs the implemented Behave scenarios against a local fixture.
 
 ## Requirements
 
