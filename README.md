@@ -25,6 +25,12 @@ application loads this file with `python-dotenv`; do not commit `.env`.
 `GEMINI_API_KEY` is only needed if `USE_LOCAL_OLLAMA` is changed to `False` in
 `agents/llm_config.py`.
 
+Jira ticket content is untrusted input. Avoid sending confidential or
+personal data to a hosted provider; switching to Gemini sends prompts to that
+provider. Generated requirements, scenarios, and step definitions are drafts:
+review their traceability and correctness before saving them into a test suite
+or executing generated code.
+
 ## Run
 
 Start Ollama with the configured model, then run:
@@ -39,3 +45,7 @@ implemented Behave scenario(s), and uploads Allure results as an artifact. The
 login scenario uses a local HTML fixture, so CI does not depend on a public demo
 site or external credentials. Scenarios still under development are tagged
 `@wip` and excluded from CI rather than being reported as passing.
+
+The CI scenario does not evaluate live Jira or LLM output. Model quality and
+prompt changes require a separate versioned evaluation dataset and human
+review; a passing UI workflow is not evidence that generated cases are correct.
